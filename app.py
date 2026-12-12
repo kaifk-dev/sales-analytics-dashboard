@@ -14,7 +14,7 @@ from src.analytics import (
     get_filter_metadata,
     load_filtered_fact_sales,
 )
-from src.config import DATASET_ATTRIBUTION, DB_PATH
+from src.config import DATASET_ATTRIBUTION, get_db_path
 from src.customer_segmentation import compute_rfm_segments, summarize_rfm_segments
 from src.database import run_read_only_query
 from src.visualizations import (
@@ -47,19 +47,20 @@ _DASHBOARD_CSS = """
 
 
 @st.cache_data(show_spinner="Loading database filter metadata...")
-def _cached_metadata() -> dict:
-    return get_filter_metadata(DB_PATH)
+def _cached_metadata(db_path_str: str) -> dict:
+    return get_filter_metadata(db_path_str)
 
 
 @st.cache_data(show_spinner="Querying analytical star schema...")
 def _cached_sales_slice(
+    db_path_str: str,
     start_date: str,
     end_date: str,
     countries: tuple[str, ...],
     product_query: str,
 ) -> pd.DataFrame:
     return load_filtered_fact_sales(
-        db_path=DB_PATH,
+        db_path=db_path_str,
         start_date=start_date,
         end_date=end_date,
         countries=list(countries) if countries else None,
@@ -220,7 +221,7 @@ def _render_sql_explorer_tab() -> None:
     sql_input = st.text_area("SQL Query (Read-Only)", value=active_spec.sql, height=210)
     if st.button("Execute SQL Query", type="primary"):
         try:
-            res_df = run_read_only_query(DB_PATH, sql_input)
+            res_df = run_read_only_query(get_db_path(), sql_input)
             st.success(f"Returned {len(res_df):,} row(s).")
             st.dataframe(res_df, use_container_width=True, hide_index=True)
             st.download_button(
@@ -263,8 +264,10 @@ def main() -> None:
     )
     st.markdown(_DASHBOARD_CSS, unsafe_allow_html=True)
 
+    db_path_str = str(get_db_path())
+
     try:
-        meta = _cached_metadata()
+        meta = _cached_metadata(db_path_str)
     except Exception as exc:
         st.error(
             f"Database initialization error: {exc}. Run `python scripts/build_database.py --download` first."
@@ -301,6 +304,7 @@ def main() -> None:
         st.caption(f"Historical Period: {meta['min_date']} to {meta['max_date']}")
 
     sales_df = _cached_sales_slice(
+        db_path_str=db_path_str,
         start_date=start_str,
         end_date=end_str,
         countries=tuple(selected_countries),
