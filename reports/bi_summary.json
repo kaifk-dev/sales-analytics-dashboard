@@ -1,0 +1,449 @@
+{
+  "etl": {
+    "cleaning_stats": {
+      "raw_rows": 541909,
+      "duplicates_removed": 5268,
+      "invalid_rows_removed": 2512,
+      "missing_customer_id_rows": 132565,
+      "cancellation_rows_preserved": 9251,
+      "return_rows_preserved": 9251,
+      "cleaned_rows": 534129
+    },
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "table_counts": {
+      "dim_customer": 4372,
+      "dim_product": 3938,
+      "dim_date": 305,
+      "dim_country": 38,
+      "fact_sales": 534129,
+      "etl_metadata": 1
+    }
+  },
+  "kpis": {
+    "gross_revenue": 10642110.8,
+    "net_revenue": 9748131.07,
+    "return_value": 893979.73,
+    "completed_orders": 19960,
+    "cancelled_orders": 3836,
+    "unique_customers": 4338,
+    "repeat_customers": 2845,
+    "repeat_rate_pct": 65.58,
+    "aov": 533.17,
+    "return_line_rate_pct": 1.73
+  },
+  "sql_query_count": 15,
+  "sample_query_outputs": {
+    "01_gross_and_net_revenue.sql": [
+      {
+        "gross_revenue": 10642110.8,
+        "return_adjustment": -893979.73,
+        "net_revenue": 9748131.07,
+        "total_line_items": 534129
+      }
+    ],
+    "02_total_orders.sql": [
+      {
+        "completed_orders": 19960,
+        "cancelled_orders": 3836,
+        "total_invoices": 23796
+      }
+    ],
+    "03_unique_customers.sql": [
+      {
+        "registered_customers": 4371,
+        "registered_net_revenue": 8278519.42,
+        "guest_net_revenue": 1469611.65
+      }
+    ],
+    "04_average_order_value.sql": [
+      {
+        "completed_orders": 19960,
+        "average_order_value": 533.17,
+        "avg_units_per_order": 279.18,
+        "max_order_value": 168469.6
+      }
+    ],
+    "05_monthly_sales_trends.sql": [
+      {
+        "year_month": "2010-12",
+        "gross_revenue": 821452.73,
+        "net_revenue": 746723.61,
+        "completed_orders": 1559,
+        "net_units_sold": 342009
+      },
+      {
+        "year_month": "2011-01",
+        "gross_revenue": 689811.61,
+        "net_revenue": 558448.56,
+        "completed_orders": 1086,
+        "net_units_sold": 307255
+      },
+      {
+        "year_month": "2011-02",
+        "gross_revenue": 522545.56,
+        "net_revenue": 497026.41,
+        "completed_orders": 1100,
+        "net_units_sold": 280069
+      },
+      {
+        "year_month": "2011-03",
+        "gross_revenue": 716215.26,
+        "net_revenue": 682013.98,
+        "completed_orders": 1454,
+        "net_units_sold": 371424
+      },
+      {
+        "year_month": "2011-04",
+        "gross_revenue": 536968.49,
+        "net_revenue": 492367.84,
+        "completed_orders": 1246,
+        "net_units_sold": 294309
+      }
+    ],
+    "06_mom_revenue_growth.sql": [
+      {
+        "year_month": "2010-12",
+        "net_revenue": 746723.61,
+        "prev_month_revenue": NaN,
+        "mom_growth_pct": NaN
+      },
+      {
+        "year_month": "2011-01",
+        "net_revenue": 558448.56,
+        "prev_month_revenue": 746723.61,
+        "mom_growth_pct": -25.21
+      },
+      {
+        "year_month": "2011-02",
+        "net_revenue": 497026.41,
+        "prev_month_revenue": 558448.56,
+        "mom_growth_pct": -11.0
+      },
+      {
+        "year_month": "2011-03",
+        "net_revenue": 682013.98,
+        "prev_month_revenue": 497026.41,
+        "mom_growth_pct": 37.22
+      },
+      {
+        "year_month": "2011-04",
+        "net_revenue": 492367.84,
+        "prev_month_revenue": 682013.98,
+        "mom_growth_pct": -27.81
+      }
+    ],
+    "07_best_selling_products.sql": [
+      {
+        "stock_code": "22197",
+        "description": "POPCORN HOLDER",
+        "net_units_sold": 56427,
+        "net_revenue": 50967.92,
+        "order_appearances": 1442
+      },
+      {
+        "stock_code": "84077",
+        "description": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
+        "net_units_sold": 53751,
+        "net_revenue": 13560.09,
+        "order_appearances": 540
+      },
+      {
+        "stock_code": "85099B",
+        "description": "JUMBO BAG RED RETROSPOT",
+        "net_units_sold": 47256,
+        "net_revenue": 92175.79,
+        "order_appearances": 2132
+      },
+      {
+        "stock_code": "84879",
+        "description": "ASSORTED COLOUR BIRD ORNAMENT",
+        "net_units_sold": 36282,
+        "net_revenue": 58792.42,
+        "order_appearances": 1467
+      },
+      {
+        "stock_code": "21212",
+        "description": "PACK OF 72 RETROSPOT CAKE CASES",
+        "net_units_sold": 36016,
+        "net_revenue": 21047.07,
+        "order_appearances": 1334
+      }
+    ],
+    "08_highest_revenue_products.sql": [
+      {
+        "stock_code": "22423",
+        "description": "REGENCY CAKESTAND 3 TIER",
+        "net_revenue": 164459.49,
+        "net_units_sold": 12996,
+        "avg_unit_price": 13.82
+      },
+      {
+        "stock_code": "47566",
+        "description": "PARTY BUNTING",
+        "net_revenue": 98243.88,
+        "net_units_sold": 18006,
+        "avg_unit_price": 5.79
+      },
+      {
+        "stock_code": "85123A",
+        "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "net_revenue": 97838.45,
+        "net_units_sold": 35063,
+        "avg_unit_price": 3.11
+      },
+      {
+        "stock_code": "85099B",
+        "description": "JUMBO BAG RED RETROSPOT",
+        "net_revenue": 92175.79,
+        "net_units_sold": 47256,
+        "avg_unit_price": 2.47
+      },
+      {
+        "stock_code": "23084",
+        "description": "RABBIT NIGHT LIGHT",
+        "net_revenue": 66661.63,
+        "net_units_sold": 30631,
+        "avg_unit_price": 2.38
+      }
+    ],
+    "09_country_wise_revenue.sql": [
+      {
+        "country_name": "United Kingdom",
+        "net_revenue": 8189252.3,
+        "completed_orders": 18019,
+        "unique_customers": 3949,
+        "revenue_share_pct": 84.01
+      },
+      {
+        "country_name": "Netherlands",
+        "net_revenue": 284661.54,
+        "completed_orders": 94,
+        "unique_customers": 9,
+        "revenue_share_pct": 2.92
+      },
+      {
+        "country_name": "EIRE",
+        "net_revenue": 262993.38,
+        "completed_orders": 288,
+        "unique_customers": 3,
+        "revenue_share_pct": 2.7
+      },
+      {
+        "country_name": "Germany",
+        "net_revenue": 221509.47,
+        "completed_orders": 457,
+        "unique_customers": 95,
+        "revenue_share_pct": 2.27
+      },
+      {
+        "country_name": "France",
+        "net_revenue": 197317.11,
+        "completed_orders": 392,
+        "unique_customers": 87,
+        "revenue_share_pct": 2.02
+      }
+    ],
+    "10_repeat_customer_rate.sql": [
+      {
+        "total_purchasing_customers": 4338,
+        "repeat_customers": 2845,
+        "one_time_customers": 1493,
+        "repeat_customer_rate_pct": 65.58
+      }
+    ],
+    "11_customer_lifetime_revenue.sql": [
+      {
+        "customer_id": "14646",
+        "primary_country": "Netherlands",
+        "completed_orders": 73,
+        "net_units": 196143,
+        "lifetime_net_revenue": 279489.02,
+        "first_purchase_date": "2010-12-20",
+        "last_purchase_date": "2011-12-08"
+      },
+      {
+        "customer_id": "18102",
+        "primary_country": "United Kingdom",
+        "completed_orders": 60,
+        "net_units": 64122,
+        "lifetime_net_revenue": 256438.49,
+        "first_purchase_date": "2010-12-07",
+        "last_purchase_date": "2011-12-09"
+      },
+      {
+        "customer_id": "17450",
+        "primary_country": "United Kingdom",
+        "completed_orders": 46,
+        "net_units": 69009,
+        "lifetime_net_revenue": 187322.17,
+        "first_purchase_date": "2010-12-07",
+        "last_purchase_date": "2011-12-01"
+      },
+      {
+        "customer_id": "14911",
+        "primary_country": "EIRE",
+        "completed_orders": 201,
+        "net_units": 76905,
+        "lifetime_net_revenue": 132458.73,
+        "first_purchase_date": "2010-12-01",
+        "last_purchase_date": "2011-12-08"
+      },
+      {
+        "customer_id": "12415",
+        "primary_country": "Australia",
+        "completed_orders": 21,
+        "net_units": 76946,
+        "lifetime_net_revenue": 123725.45,
+        "first_purchase_date": "2011-01-06",
+        "last_purchase_date": "2011-11-15"
+      }
+    ],
+    "12_return_and_cancellation_rates.sql": [
+      {
+        "year_month": "2010-12",
+        "total_lines": 41710,
+        "return_lines": 719,
+        "cancellation_lines": 719,
+        "return_line_rate_pct": 1.72,
+        "return_value": 74729.12
+      },
+      {
+        "year_month": "2011-01",
+        "total_lines": 34760,
+        "return_lines": 700,
+        "cancellation_lines": 700,
+        "return_line_rate_pct": 2.01,
+        "return_value": 131363.05
+      },
+      {
+        "year_month": "2011-02",
+        "total_lines": 27352,
+        "return_lines": 470,
+        "cancellation_lines": 470,
+        "return_line_rate_pct": 1.72,
+        "return_value": 25519.15
+      },
+      {
+        "year_month": "2011-03",
+        "total_lines": 36193,
+        "return_lines": 696,
+        "cancellation_lines": 696,
+        "return_line_rate_pct": 1.92,
+        "return_value": 34201.28
+      },
+      {
+        "year_month": "2011-04",
+        "total_lines": 29440,
+        "return_lines": 558,
+        "cancellation_lines": 558,
+        "return_line_rate_pct": 1.9,
+        "return_value": 44600.65
+      }
+    ],
+    "13_customer_segmentation.sql": [
+      {
+        "spend_tier": "VIP (>= 5,000)",
+        "customer_count": 262,
+        "avg_orders": 21.1,
+        "tier_revenue": 4257135.1,
+        "revenue_share_pct": 51.42
+      },
+      {
+        "spend_tier": "High-Value (1,500-4,999)",
+        "customer_count": 900,
+        "avg_orders": 6.83,
+        "tier_revenue": 2358309.63,
+        "revenue_share_pct": 28.49
+      },
+      {
+        "spend_tier": "Standard (500-1,499)",
+        "customer_count": 1375,
+        "avg_orders": 3.12,
+        "tier_revenue": 1216913.31,
+        "revenue_share_pct": 14.7
+      },
+      {
+        "spend_tier": "Occasional (< 500)",
+        "customer_count": 1834,
+        "avg_orders": 1.4,
+        "tier_revenue": 446161.38,
+        "revenue_share_pct": 5.39
+      }
+    ],
+    "14_rfm_analysis.sql": [
+      {
+        "rfm_segment": "Champions",
+        "customer_count": 1366,
+        "avg_recency_days": 17.7,
+        "avg_frequency": 9.11,
+        "total_segment_revenue": 6735211.33
+      },
+      {
+        "rfm_segment": "Loyal Customers",
+        "customer_count": 760,
+        "avg_recency_days": 100.5,
+        "avg_frequency": 4.07,
+        "total_segment_revenue": 1211025.51
+      },
+      {
+        "rfm_segment": "Needs Attention / Dormant",
+        "customer_count": 1356,
+        "avg_recency_days": 189.4,
+        "avg_frequency": 1.29,
+        "total_segment_revenue": 386097.52
+      },
+      {
+        "rfm_segment": "At-Risk High Spenders",
+        "customer_count": 200,
+        "avg_recency_days": 149.5,
+        "avg_frequency": 1.41,
+        "total_segment_revenue": 292035.14
+      },
+      {
+        "rfm_segment": "Recent / Promising",
+        "customer_count": 656,
+        "avg_recency_days": 25.1,
+        "avg_frequency": 1.46,
+        "total_segment_revenue": 262839.39
+      }
+    ],
+    "15_product_pareto_contribution.sql": [
+      {
+        "stock_code": "22423",
+        "description": "REGENCY CAKESTAND 3 TIER",
+        "net_revenue": 164459.49,
+        "revenue_pct": 1.6829,
+        "cumulative_revenue_pct": 1.68
+      },
+      {
+        "stock_code": "47566",
+        "description": "PARTY BUNTING",
+        "net_revenue": 98243.88,
+        "revenue_pct": 1.0053,
+        "cumulative_revenue_pct": 2.69
+      },
+      {
+        "stock_code": "85123A",
+        "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "net_revenue": 97838.45,
+        "revenue_pct": 1.0012,
+        "cumulative_revenue_pct": 3.69
+      },
+      {
+        "stock_code": "85099B",
+        "description": "JUMBO BAG RED RETROSPOT",
+        "net_revenue": 92175.79,
+        "revenue_pct": 0.9432,
+        "cumulative_revenue_pct": 4.63
+      },
+      {
+        "stock_code": "23084",
+        "description": "RABBIT NIGHT LIGHT",
+        "net_revenue": 66661.63,
+        "revenue_pct": 0.6821,
+        "cumulative_revenue_pct": 5.31
+      }
+    ]
+  }
+}

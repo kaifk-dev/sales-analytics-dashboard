@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables & secrets
+.env
+.env.local
+
+# Downloaded raw data & SQLite analytical database binaries (reproducible via scripts/)
+data/raw/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+*.xlsx
+*.zip
+
+# Jupyter & test caches
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs & OS / IDE
+logs/
+*.log
+*.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
