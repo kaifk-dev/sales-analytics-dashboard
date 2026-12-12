@@ -198,6 +198,45 @@ pytest -v
 
 ---
 
+## Project Structure
+
+```text
+sales-analytics-dashboard/
+├── .github/workflows/ci.yml             # GitHub Actions pytest suite on Python 3.12
+├── .streamlit/config.toml
+├── docs/database-schema.md              # Star schema reference & cleaning rationale
+├── notebooks/01_sales_analysis.ipynb    # Executed exploratory data analysis notebook
+├── reports/
+│   ├── bi_summary.json                  # Reproducible KPI & reconciliation report
+│   └── figures/                         # Generated revenue, product, and RFM PNG charts
+├── screenshots/.gitkeep
+├── scripts/
+│   ├── build_database.py                # End-to-end ETL builder & SQL/Pandas validator
+│   └── download_data.py                 # Reproducible UCI Online Retail downloader
+├── sql/
+│   ├── schema.sql                       # SQLite star schema DDL & indexes
+│   └── analytics_queries/               # 15 executable analytical SQL queries
+├── src/
+│   ├── analytics.py                     # Query loader, KPIs, Pareto & monthly analytics
+│   ├── config.py                        # Paths, runtime SALESIQ_DB_PATH helper & attribution
+│   ├── customer_segmentation.py         # RFM scoring & segment classification
+│   ├── data_loader.py                   # Raw workbook reader & cleaning audit
+│   ├── database.py                      # SQLite schema setup & PRAGMA query_only runner
+│   ├── etl.py                           # Idempotent star-schema ETL loader
+│   └── visualizations.py                # Interactive Plotly charts & choropleth map
+├── tests/
+│   ├── conftest.py                      # Synthetic multi-month retail DB fixture
+│   ├── test_analytics_and_rfm.py
+│   ├── test_app.py                      # Streamlit AppTest dashboard & filter tests
+│   ├── test_etl_and_cleaning.py
+│   └── test_sql_queries.py              # SQL vs Pandas parity & read-only guard tests
+├── app.py                               # 8-tab SalesIQ Streamlit BI dashboard
+├── README.md
+└── requirements.txt
+```
+
+---
+
 ## Automated Test & Verification Results
 
 - **Pytest Suite (`pytest -v`):** **7 passed** covering ETL cleaning/audit counts, schema validation, ETL idempotency, foreign-key integrity, all 15 SQL queries cross-checked against Pandas, read-only SQL mutation blocking, RFM segmentation, and Streamlit `AppTest` dashboard rendering + filtering + SQL explorer interactions.
